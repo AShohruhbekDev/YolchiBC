@@ -3,19 +3,19 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env", override=True)
+load_dotenv(BASE_DIR / ".env", override=False)
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-in-production-yolchi")
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = [
+ALLOWED_HOSTS = list(dict.fromkeys([
     h.strip()
     for h in os.environ.get(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,yolchibc.onrender.com",
+        "localhost,127.0.0.1",
     ).split(",")
     if h.strip()
-]
+] + ["yolchibc.onrender.com", ".onrender.com"]))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
